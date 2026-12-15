@@ -1,0 +1,181 @@
+fpx-convert 0.2.1
+commit          421a052e44af4d0876f8c0f0a340cb86fa538663
+
+Toolchain (each checked against its pin):
+  rustc           rustc 1.98.1 (48a229cea 2026-09-01)
+  cargo           cargo 1.98.1 (797e8a9bc 2026-08-05)
+  zig             0.13.0 (clang version 18.1.6 (https://github.com/ziglang/zig-bootstrap 98bc6bf4fc4009888d33941daf6b600d20a42a56))
+  cargo-zigbuild  0.23.4
+
+Binaries:
+  fpx-convert/macos-arm64/fpx-convert  aarch64-apple-darwin  sha256 e00117be5c17713c7436e6df832afd9a6189aba649651a0a64a38a68e50f0c30
+  fpx-convert/x86-64/fpx-convert  x86_64-unknown-linux-musl  sha256 d4ea2d81d4c6d6d57f4a9ed5b405da834c75c163d73547d5130db28b14c7cfa8
+  fpx-convert/arm64/fpx-convert  aarch64-unknown-linux-musl  sha256 ffb43d2f4ddc13a9e1cda00b3e3cc12114ebd260736f78e20b6bd32ca1a15e94
+
+Link evidence (spec 0002, "Proving what the final link used"): zig's final link,
+replayed, gave a byte-identical binary.
+Linux: no dynamic section (readelf -d); ld.lld replayed with -Map; the map's per-input
+byte counts are below (0 = given to the linker, contributed nothing).
+macOS: zig's own Mach-O linker writes no map, so bytes per input are not counted (-);
+zig's compiler-rt is shown 0 when the replay with it emptied was byte-identical too;
+otherwise the symbols it contributes are named under the architecture (spec 0002).
+The system libraries it loads are part of macOS: named here, not shipped.
+
+macos-arm64 (aarch64-apple-darwin): 36 entries
+  Loads dynamically (system, not shipped): /usr/lib/libiconv.2.dylib, /usr/lib/libcharset.1.dylib, /usr/lib/libSystem.B.dylib
+  zig's compiler-rt contributes (defined by the link with it, not without): _memcmp, _memcpy, _memmove, _memset
+  Rust standard library line covers: alloc, core, panic_unwind, rustc-std-workspace-alloc, rustc-std-workspace-core, std, std_detect, unwind
+  crate bitflags                                                     -
+  crate cfb                                                          -
+  crate cfg-if                                                       -
+  crate crc32fast                                                    -
+  crate crossbeam-deque                                              -
+  crate crossbeam-epoch                                              -
+  crate crossbeam-utils                                              -
+  crate either                                                       -
+  crate errno                                                        -
+  crate fdeflate                                                     -
+  crate flate2                                                       -
+  crate fnv                                                          -
+  crate fpx-convert                                                  -
+  crate jpeg-decoder                                                 -
+  crate jpeg-encoder                                                 -
+  crate libc                                                         -
+  crate miniz_oxide                                                  -
+  crate png                                                          -
+  crate rayon                                                        -
+  crate rayon-core                                                   -
+  crate rustix                                                       -
+  crate simd-adler32                                                 -
+  crate thiserror                                                    -
+  crate uuid                                                         -
+  crate web-time                                                     -
+  fpx-convert objects                                                -
+  rust sysroot addr2line                                             -
+  rust sysroot adler2                                                -
+  rust sysroot alloc                                                 -
+  rust sysroot cfg-if                                                -
+  rust sysroot compiler_builtins                                     -
+  rust sysroot core                                                  -
+  rust sysroot gimli                                                 -
+  rust sysroot hashbrown                                             -
+  rust sysroot libc                                                  -
+  rust sysroot memchr                                                -
+  rust sysroot miniz_oxide                                           -
+  rust sysroot object                                                -
+  rust sysroot panic_unwind                                          -
+  rust sysroot rustc-demangle                                        -
+  rust sysroot rustc-std-workspace-alloc                             -
+  rust sysroot rustc-std-workspace-core                              -
+  rust sysroot std                                                   -
+  rust sysroot std_detect                                            -
+  rust sysroot unwind                                                -
+  rustc symbols.o                                                    -
+  system /usr/lib/libSystem.B.dylib (dynamic, not shipped)           -
+  system /usr/lib/libcharset.1.dylib (dynamic, not shipped)          -
+  system /usr/lib/libiconv.2.dylib (dynamic, not shipped)            -
+  zig libcompiler_rt.a                                               -
+
+x86-64 (x86_64-unknown-linux-musl): 35 entries, musl __libc_version 1.2.5
+  Rust standard library line covers: alloc, core, panic_unwind, rustc-std-workspace-alloc, rustc-std-workspace-core, std, std_detect, unwind
+  crate bitflags                                  0
+  crate cfb                                   15024
+  crate cfg-if                                    0
+  crate crc32fast                             18289
+  crate crossbeam-deque                           0
+  crate crossbeam-epoch                        6266
+  crate crossbeam-utils                         770
+  crate either                                    0
+  crate fdeflate                              27247
+  crate flate2                                 1510
+  crate fnv                                       0
+  crate fpx-convert                          246559
+  crate jpeg-decoder                         121747
+  crate jpeg-encoder                          14319
+  crate miniz_oxide                           24922
+  crate png                                   12078
+  crate rayon                                     0
+  crate rayon-core                            41684
+  crate simd-adler32                           2951
+  crate thiserror                                 0
+  crate uuid                                    508
+  crate web-time                                  0
+  fpx-convert objects                        244902
+  rust sysroot addr2line                       1155
+  rust sysroot adler2                          1044
+  rust sysroot alloc                           6199
+  rust sysroot cfg-if                             0
+  rust sysroot compiler_builtins                 72
+  rust sysroot core                           37078
+  rust sysroot gimli                           7690
+  rust sysroot hashbrown                        168
+  rust sysroot libc                               0
+  rust sysroot memchr                           942
+  rust sysroot miniz_oxide                    11665
+  rust sysroot object                           205
+  rust sysroot panic_unwind                     802
+  rust sysroot rustc-demangle                 27721
+  rust sysroot rustc-std-workspace-alloc          0
+  rust sysroot rustc-std-workspace-core           0
+  rust sysroot std                           261732
+  rust sysroot std_detect                      1792
+  rust sysroot unwind                             0
+  rustc symbols.o                                 0
+  zig libcompiler_rt.a                            0
+  zig libunwind.a                             23434
+  zig musl crt1.o                                57
+  zig musl crti.o                                 2
+  zig musl crtn.o                                 4
+  zig musl libc.a                             42812
+
+arm64 (aarch64-unknown-linux-musl): 35 entries, musl __libc_version 1.2.5
+  Rust standard library line covers: alloc, core, panic_unwind, rustc-std-workspace-alloc, rustc-std-workspace-core, std, std_detect, unwind
+  crate bitflags                                  0
+  crate cfb                                   14079
+  crate cfg-if                                    0
+  crate crc32fast                             18104
+  crate crossbeam-deque                           0
+  crate crossbeam-epoch                        6549
+  crate crossbeam-utils                         836
+  crate either                                    0
+  crate fdeflate                              22624
+  crate flate2                                 1557
+  crate fnv                                       0
+  crate fpx-convert                          218990
+  crate jpeg-decoder                         116806
+  crate jpeg-encoder                          13928
+  crate miniz_oxide                           21617
+  crate png                                   10643
+  crate rayon                                     0
+  crate rayon-core                            42273
+  crate simd-adler32                            936
+  crate thiserror                                 0
+  crate uuid                                    352
+  crate web-time                                  0
+  fpx-convert objects                        189655
+  rust sysroot addr2line                       1308
+  rust sysroot adler2                           680
+  rust sysroot alloc                           6806
+  rust sysroot cfg-if                             0
+  rust sysroot compiler_builtins               6189
+  rust sysroot core                           39280
+  rust sysroot gimli                           7905
+  rust sysroot hashbrown                        188
+  rust sysroot libc                               0
+  rust sysroot memchr                             0
+  rust sysroot miniz_oxide                    11045
+  rust sysroot object                           836
+  rust sysroot panic_unwind                     889
+  rust sysroot rustc-demangle                 28015
+  rust sysroot rustc-std-workspace-alloc          0
+  rust sysroot rustc-std-workspace-core           0
+  rust sysroot std                           240115
+  rust sysroot std_detect                      3630
+  rust sysroot unwind                             0
+  rustc symbols.o                                 0
+  zig libcompiler_rt.a                            0
+  zig libunwind.a                             22565
+  zig musl crt1.o                                72
+  zig musl crti.o                                16
+  zig musl crtn.o                                16
+  zig musl libc.a                             45502
