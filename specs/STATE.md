@@ -12,15 +12,17 @@ Always current, ≤ 60 lines, every line bracketed with its command or marked in
 
 ## Released
 
-- Nothing from this repo yet.
+- `dist` at `83d1233`, tag `fpx-convert-0.2.1-421a052e44af`: macos-arm64 (36 entries), x86-64 and arm64 (35 each);
+  binary sha256 macOS `e00117be…`, x86-64 `d4ea2d81…`, arm64 `ffb43d2f…` [`git ls-remote origin`,
+  `packaging/BUILD_INFO.txt`, 2026-12-15]. Same JPEGs as 0.2.0 on the 5 samples (macOS binary).
 
 ## Next
 
-- Release 0.2.1 from `main`: `scripts/build-release.sh` in the devcontainer image, then `scripts/publish-dist.sh`.
-- RENEW pulls it (it has 0.2.0, the same code); ONE pulls it when ready (below): its pinned 0.1.1 tag is only in
-  the archive.
+- Nothing is under way. The first fix for a next release is C2 (below). To release: `scripts/build-release.sh` in the
+  devcontainer image (`docker build -q .devcontainer`, `docker run` with the repo mounted), then `scripts/publish-dist.sh`.
+- RENEW pulled 0.2.1 (its `renew-61/fpx-convert-0.2.1`), ONE too (its `chore/fpx-convert-0.2.1`, from 0.1.0).
 
-## For ONE (already on `--stdin --stdout`, lumento `internal/images/fpx.go`; before it pulls 0.2.1)
+## For ONE (already on `--stdin --stdout`, lumento `internal/images/fpx.go`; what 0.2.1 changes for it)
 
 - In `--stdin --stdout --format jpeg` the output is now the **lossless join**: different bytes, about 17%
   smaller on the five samples, the same 1152×864 pixels, decodes in Go; colour differs by up to 32
