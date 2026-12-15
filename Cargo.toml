@@ -1,0 +1,28 @@
+[package]
+name = "fpx-convert"
+version = "0.2.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+cfb = "0.14"
+jpeg-decoder = "0.3"
+jpeg-encoder = "0.7"
+png = "0.18"
+thiserror = "2"
+
+[dev-dependencies]
+# Independent readers for the report's tests: its JSON, and its hashes.
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# fsync(2) where the full flush is refused (macOS smbfs, spec 0001
+# "Never overwrites"), without `unsafe`; the version and features are
+# mdi-convert's.
+rustix = { version = "=1.1.6", default-features = false, features = ["fs", "std"] }
+
+[profile.release]
+# Smaller binaries matter for a NAS deployment target; debug symbols aren't
+# needed in shipped release builds.
+strip = true

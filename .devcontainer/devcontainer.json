@@ -1,0 +1,25 @@
+{
+  "name": "fpx-convert",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rust-lang.rust-analyzer",
+        "tamasfe.even-better-toml",
+        "fill-labs.dependi",
+        "vadimcn.vscode-lldb",
+        "anthropic.claude-code"
+      ]
+    }
+  },
+  "postCreateCommand": "sh /workspaces/claude/install.sh && rustc --version && cargo --version && rustup target list --installed",
+  "features": {
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+  },
+  "mounts": [
+    "source=claude-code-config-${devcontainerId},target=/home/vscode/.claude,type=volume",
+    "source=${localWorkspaceFolder}/../claude,target=/workspaces/claude,type=bind"
+  ]
+}
